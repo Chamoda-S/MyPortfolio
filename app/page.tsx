@@ -78,7 +78,7 @@ export default function Portfolio() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="portfolio-page relative isolate min-h-screen text-foreground">
       <Snowfall />
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-background/95 backdrop-blur-sm z-50 border-b border-border">
@@ -169,7 +169,7 @@ export default function Portfolio() {
       </nav>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-16 sm:pb-20 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
+      <section className="relative z-10 pt-32 pb-16 sm:pb-20 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
         <div className="grid md:grid-cols-2 gap-8 sm:gap-12 items-center">
           {/* Left Content */}
           <div className="space-y-8">
@@ -223,7 +223,7 @@ export default function Portfolio() {
       </section>
 
       {/* About Section */}
-      <section id="about" className="py-16 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-border">
+      <section id="about" className="relative z-10 py-16 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-border">
         <div className="grid md:grid-cols-3 gap-8 md:gap-12">
           <div>
             <p
@@ -265,7 +265,7 @@ export default function Portfolio() {
       </section>
 
       {/* Featured Projects Section */}
-      <section id="projects" className="py-16 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-border">
+      <section id="projects" className="relative z-10 py-16 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-border">
         <div className="grid md:grid-cols-3 gap-8 md:gap-12 mb-16">
           <div>
             <p
@@ -321,7 +321,7 @@ export default function Portfolio() {
       </section>
 
       {/* Skills Section */}
-      <section id="skills" className="py-16 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-border">
+      <section id="skills" className="relative z-10 py-16 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-border">
         <div className="grid md:grid-cols-3 gap-8 md:gap-12 mb-16">
           <div>
             <p
@@ -386,7 +386,7 @@ export default function Portfolio() {
       </section>
 
       {/* Experience Section */}
-      <section id="experience" className="py-16 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-border">
+      <section id="experience" className="relative z-10 py-16 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-border">
         <div className="grid md:grid-cols-3 gap-8 md:gap-12 mb-16">
           <div>
             <p
@@ -443,7 +443,7 @@ export default function Portfolio() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-16 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-border">
+      <section id="contact" className="relative z-10 py-16 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-border">
         <div className="grid md:grid-cols-3 gap-8 md:gap-12 mb-16">
           <div>
             <p
@@ -559,7 +559,7 @@ export default function Portfolio() {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-border text-center text-muted-foreground text-sm">
+      <footer className="relative z-10 py-12 px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-border text-center text-muted-foreground text-sm">
         <p>© 2024 {personal.name}. All rights reserved.</p>
       </footer>
     </div>

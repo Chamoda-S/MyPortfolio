@@ -99,6 +99,14 @@ export const portfolioConfig = {
     //   skills: ['Skill 1', 'Skill 2'],
     //   githubUrl: '#',
     // },
+    // {
+    //   id: 5,
+    //   title: 'Project Five',
+    //   description: 'Your new project description here.',
+    //   image: '/placeholder-project-5.jpg',
+    //   skills: ['Skill 1', 'Skill 2'],
+    //   githubUrl: '#',
+    // },
   ],
 
   // Skills - Customize by category. Add or remove skills as needed.

@@ -41,7 +41,7 @@
 }
 
 .dark {
-  --background: oklch(0.12 0 0);
+  --background: #000;
   --foreground: oklch(0.95 0 0);
   --card: oklch(0.18 0 0);
   --card-foreground: oklch(0.95 0 0);
@@ -143,6 +143,23 @@ html.winter-season:not(.dark) .seasonal-monogram {
   pointer-events: none;
 }
 
+.dark .snowfall--light {
+  display: none;
+}
+
+.shooting-stars {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dark .shooting-stars {
+  display: block;
+}
+
 .snowfall__particle {
   position: absolute;
   top: -1.5rem;
@@ -177,8 +194,135 @@ html.winter-season:not(.dark) .seasonal-monogram {
   }
 }
 
+.shooting-star {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  animation-timing-function: ease-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+
+.shooting-star::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: #fff3d1;
+  clip-path: polygon(
+    50% 0,
+    61% 39%,
+    100% 50%,
+    61% 61%,
+    50% 100%,
+    39% 61%,
+    0 50%,
+    39% 39%
+  );
+  animation: shooting-star-shimmer 0.28s ease-in-out infinite alternate;
+  content: '';
+  transform: translate(-50%, -50%);
+}
+
+@keyframes shooting-star-shimmer {
+  from {
+    scale: 0.85;
+    filter:
+      brightness(1.05)
+      drop-shadow(0 0 3px #fff0c1)
+      drop-shadow(0 0 9px rgb(255 203 93 / 90%));
+  }
+  to {
+    scale: 1.2;
+    filter:
+      brightness(1.5)
+      drop-shadow(0 0 5px #fff)
+      drop-shadow(0 0 15px rgb(255 190 66 / 100%));
+  }
+}
+
+.shooting-star::after {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: clamp(140px, 36vw, 460px);
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgb(255 250 231 / 100%),
+    rgb(255 218 143 / 90%) 16%,
+    rgb(240 184 75 / 55%) 60%,
+    transparent
+  );
+  filter:
+    drop-shadow(0 0 3px rgb(255 223 151 / 90%))
+    drop-shadow(0 0 9px rgb(244 179 56 / 65%));
+  content: '';
+  transform: translateY(-50%) rotate(-18deg);
+  transform-origin: left center;
+}
+
+.shooting-star--forward {
+  animation-name: shooting-star-forward;
+}
+
+.shooting-star--reverse {
+  animation-name: shooting-star-reverse;
+}
+
+.shooting-star--reverse::after {
+  right: 0;
+  left: auto;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(240 184 75 / 55%) 40%,
+    rgb(255 218 143 / 90%) 84%,
+    rgb(255 250 231 / 100%)
+  );
+  transform-origin: right center;
+}
+
+@keyframes shooting-star-forward {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  8% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(-8vw, 4vh, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-70vw, 32vh, 0);
+  }
+}
+
+@keyframes shooting-star-reverse {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  8% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(8vw, -4vh, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(70vw, -32vh, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .snowfall {
+  .snowfall,
+  .dark .shooting-stars {
     display: none;
   }
 }
