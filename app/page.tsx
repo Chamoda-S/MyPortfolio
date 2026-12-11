@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { useTheme } from 'next-themes';
 import { Menu, X, ExternalLink, Github, Linkedin, Mail, Moon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Snowfall } from '@/components/snowfall';
 import { portfolioConfig } from '@/lib/portfolio-config';
 
 export default function Portfolio() {
@@ -78,6 +79,7 @@ export default function Portfolio() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <Snowfall />
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-background/95 backdrop-blur-sm z-50 border-b border-border">
         <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center gap-4">
@@ -88,7 +90,7 @@ export default function Portfolio() {
               alt="Monogram logo"
               width={40}
               height={40}
-              className="object-contain transition duration-200 dark:invert"
+              className="seasonal-monogram object-contain transition duration-200 dark:invert"
             />
           </div>
 

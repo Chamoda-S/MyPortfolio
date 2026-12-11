@@ -76,6 +76,14 @@
   --sidebar-ring: oklch(0.55 0.16 25);
 }
 
+:root.winter-season:not(.dark) {
+  --background: oklch(0.975 0.012 240);
+}
+
+html.winter-season:not(.dark) .seasonal-monogram {
+  mix-blend-mode: darken;
+}
+
 @theme inline {
   --font-sans: var(--font-sans, 'Lora', serif);
   --font-serif: var(--font-serif, 'Playfair Display', serif);
@@ -124,5 +132,53 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowfall__particle {
+  position: absolute;
+  top: -1.5rem;
+  opacity: 0.85;
+  animation-name: snowfall-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.snowfall__particle--flake {
+  color: #fff;
+  text-shadow:
+    0 0 2px rgb(75 116 166 / 75%),
+    0 0 7px rgb(120 166 216 / 80%);
+}
+
+.snowfall__particle--snow {
+  border-radius: 50%;
+  background-color: #fff;
+  box-shadow: 0 0 4px 1px rgb(120 166 216 / 70%);
+}
+
+@keyframes snowfall-drift {
+  from {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(18px, 52vh, 0) rotate(180deg);
+  }
+  to {
+    transform: translate3d(-8px, 110vh, 0) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall {
+    display: none;
   }
 }
