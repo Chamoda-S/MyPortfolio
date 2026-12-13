@@ -5,6 +5,7 @@
 
 :root {
   --background: oklch(0.98 0 0);
+  --contact-field-background: #fff;
   --foreground: oklch(0.15 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.15 0 0);
@@ -42,6 +43,7 @@
 
 .dark {
   --background: #000;
+  --contact-field-background: var(--card);
   --foreground: oklch(0.95 0 0);
   --card: oklch(0.18 0 0);
   --card-foreground: oklch(0.95 0 0);
@@ -78,6 +80,11 @@
 
 :root.winter-season:not(.dark) {
   --background: oklch(0.975 0.012 240);
+  --contact-field-background: oklch(0.94 0.01 240);
+}
+
+.contact-form-field {
+  background-color: var(--contact-field-background);
 }
 
 html.winter-season:not(.dark) .seasonal-monogram {

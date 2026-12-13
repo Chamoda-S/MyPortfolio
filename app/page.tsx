@@ -499,7 +499,7 @@ export default function Portfolio() {
                   type="text"
                   placeholder="Your name"
                   suppressHydrationWarning
-                  className="w-full px-4 py-3 bg-secondary text-foreground placeholder-muted-foreground border border-border rounded focus:outline-none transition-colors"
+                  className="contact-form-field w-full px-4 py-3 text-foreground placeholder-muted-foreground border border-border rounded focus:outline-none transition-colors"
                   value={formData.name}
                   onChange={(event) =>
                     setFormData((prev) => ({ ...prev, name: event.target.value }))
@@ -513,7 +513,7 @@ export default function Portfolio() {
                   type="email"
                   placeholder="your@email.com"
                   suppressHydrationWarning
-                  className="w-full px-4 py-3 bg-secondary text-foreground placeholder-muted-foreground border border-border rounded focus:outline-none transition-colors"
+                  className="contact-form-field w-full px-4 py-3 text-foreground placeholder-muted-foreground border border-border rounded focus:outline-none transition-colors"
                   value={formData.email}
                   onChange={(event) =>
                     setFormData((prev) => ({ ...prev, email: event.target.value }))
@@ -527,7 +527,7 @@ export default function Portfolio() {
                   placeholder="Your message..."
                   rows={5}
                   suppressHydrationWarning
-                  className="w-full px-4 py-3 bg-secondary text-foreground placeholder-muted-foreground border border-border rounded focus:outline-none focus:border-accent-teal transition-colors resize-none"
+                  className="contact-form-field w-full px-4 py-3 text-foreground placeholder-muted-foreground border border-border rounded focus:outline-none focus:border-accent-teal transition-colors resize-none"
                   value={formData.message}
                   onChange={(event) =>
                     setFormData((prev) => ({ ...prev, message: event.target.value }))
