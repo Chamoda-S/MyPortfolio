@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { useTheme } from 'next-themes';
 import { Menu, X, ExternalLink, Github, Linkedin, Mail, Moon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Snowfall } from '@/components/snowfall';
 import { portfolioConfig } from '@/lib/portfolio-config';
 
 export default function Portfolio() {
@@ -77,7 +78,8 @@ export default function Portfolio() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="portfolio-page relative isolate min-h-screen text-foreground">
+      <Snowfall />
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-background/95 backdrop-blur-sm z-50 border-b border-border">
         <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center gap-4">
@@ -88,7 +90,7 @@ export default function Portfolio() {
               alt="Monogram logo"
               width={40}
               height={40}
-              className="object-contain transition duration-200 dark:invert"
+              className="seasonal-monogram object-contain transition duration-200 dark:invert"
             />
           </div>
 
@@ -167,7 +169,7 @@ export default function Portfolio() {
       </nav>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-16 sm:pb-20 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
+      <section className="relative z-10 pt-32 pb-16 sm:pb-20 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
         <div className="grid md:grid-cols-2 gap-8 sm:gap-12 items-center">
           {/* Left Content */}
           <div className="space-y-8">
@@ -221,7 +223,7 @@ export default function Portfolio() {
       </section>
 
       {/* About Section */}
-      <section id="about" className="py-16 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-border">
+      <section id="about" className="relative z-10 py-16 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-border">
         <div className="grid md:grid-cols-3 gap-8 md:gap-12">
           <div>
             <p
@@ -263,7 +265,7 @@ export default function Portfolio() {
       </section>
 
       {/* Featured Projects Section */}
-      <section id="projects" className="py-16 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-border">
+      <section id="projects" className="relative z-10 py-16 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-border">
         <div className="grid md:grid-cols-3 gap-8 md:gap-12 mb-16">
           <div>
             <p
@@ -319,7 +321,7 @@ export default function Portfolio() {
       </section>
 
       {/* Skills Section */}
-      <section id="skills" className="py-16 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-border">
+      <section id="skills" className="relative z-10 py-16 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-border">
         <div className="grid md:grid-cols-3 gap-8 md:gap-12 mb-16">
           <div>
             <p
@@ -384,7 +386,7 @@ export default function Portfolio() {
       </section>
 
       {/* Experience Section */}
-      <section id="experience" className="py-16 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-border">
+      <section id="experience" className="relative z-10 py-16 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-border">
         <div className="grid md:grid-cols-3 gap-8 md:gap-12 mb-16">
           <div>
             <p
@@ -441,7 +443,7 @@ export default function Portfolio() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-16 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-border">
+      <section id="contact" className="relative z-10 py-16 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-border">
         <div className="grid md:grid-cols-3 gap-8 md:gap-12 mb-16">
           <div>
             <p
@@ -497,7 +499,7 @@ export default function Portfolio() {
                   type="text"
                   placeholder="Your name"
                   suppressHydrationWarning
-                  className="w-full px-4 py-3 bg-secondary text-foreground placeholder-muted-foreground border border-border rounded focus:outline-none transition-colors"
+                  className="contact-form-field w-full px-4 py-3 text-foreground placeholder-muted-foreground border border-border rounded focus:outline-none transition-colors"
                   value={formData.name}
                   onChange={(event) =>
                     setFormData((prev) => ({ ...prev, name: event.target.value }))
@@ -511,7 +513,7 @@ export default function Portfolio() {
                   type="email"
                   placeholder="your@email.com"
                   suppressHydrationWarning
-                  className="w-full px-4 py-3 bg-secondary text-foreground placeholder-muted-foreground border border-border rounded focus:outline-none transition-colors"
+                  className="contact-form-field w-full px-4 py-3 text-foreground placeholder-muted-foreground border border-border rounded focus:outline-none transition-colors"
                   value={formData.email}
                   onChange={(event) =>
                     setFormData((prev) => ({ ...prev, email: event.target.value }))
@@ -525,7 +527,7 @@ export default function Portfolio() {
                   placeholder="Your message..."
                   rows={5}
                   suppressHydrationWarning
-                  className="w-full px-4 py-3 bg-secondary text-foreground placeholder-muted-foreground border border-border rounded focus:outline-none focus:border-accent-teal transition-colors resize-none"
+                  className="contact-form-field w-full px-4 py-3 text-foreground placeholder-muted-foreground border border-border rounded focus:outline-none focus:border-accent-teal transition-colors resize-none"
                   value={formData.message}
                   onChange={(event) =>
                     setFormData((prev) => ({ ...prev, message: event.target.value }))
@@ -557,7 +559,7 @@ export default function Portfolio() {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-border text-center text-muted-foreground text-sm">
+      <footer className="relative z-10 py-12 px-6 md:px-12 lg:px-20 max-w-7xl mx-auto border-t border-border text-center text-muted-foreground text-sm">
         <p>© 2024 {personal.name}. All rights reserved.</p>
       </footer>
     </div>
