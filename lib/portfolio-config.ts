@@ -95,7 +95,7 @@ export const portfolioConfig = {
       id: 9,
       title: 'Hotel Checkin Queuring Simulation',
       description: 'Your new project dA discrete-event simulation (DES) study and interactive web simulator evaluating peak-hour guest check-in operations at a mid-sized urban business hotel.',
-      image: 'project9.jpg',
+      image: 'project9.png',
       skills: ['Python', 'JavaScript', 'SimPy', 'HTML', 'CSS'],
       githubUrl: 'https://github.com/Chamoda-S/hotel-checkin-queueing-sim',
     },
