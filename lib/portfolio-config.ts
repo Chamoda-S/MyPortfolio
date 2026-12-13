@@ -90,15 +90,16 @@ export const portfolioConfig = {
       skills: ['Python', 'Simulated Annealing', 'Linear Programming', 'Dynamic Programming'],
       githubUrl: 'https://github.com/Chamoda-S/Optimization-and-Search',
     },
+    
+    {
+      id: 9,
+      title: 'Hotel Checkin Queuring Simulation',
+      description: 'Your new project dA discrete-event simulation (DES) study and interactive web simulator evaluating peak-hour guest check-in operations at a mid-sized urban business hotel.',
+      image: 'project9.jpg',
+      skills: ['Python', 'JavaScript', 'SimPy', 'HTML', 'CSS'],
+      githubUrl: 'https://github.com/Chamoda-S/hotel-checkin-queueing-sim',
+    },
     // Uncomment and modify below, or duplicate the structure above:
-    // {
-    //   id: 5,
-    //   title: 'Project Five',
-    //   description: 'Your new project description here.',
-    //   image: '/placeholder-project-5.jpg',
-    //   skills: ['Skill 1', 'Skill 2'],
-    //   githubUrl: '#',
-    // },
     // {
     //   id: 5,
     //   title: 'Project Five',
